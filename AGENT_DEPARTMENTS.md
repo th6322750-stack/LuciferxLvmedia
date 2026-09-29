@@ -1,6 +1,6 @@
 # AGENT_DEPARTMENTS.md
 
-Trạng thái: APPROVED — 2026-08-23.
+Trạng thái: APPROVED — 2026-08-23. Cập nhật 2026-09-29: thêm Grok vào worker pool (mục 1, 9).
 
 Tài liệu này định nghĩa kiến trúc 6 Agent Departments thay cho cách tổ chức phụ thuộc riêng vào Claude Projects. Các context file hiện có trong `contexts/` được giữ lại và tái sử dụng làm context chuyên môn cho từng phòng ban.
 
@@ -12,8 +12,14 @@ Các agent/model đang được dùng trong kiến trúc hiện tại:
 - **Claude Code** — chuyên gia code, implementation, technical mechanism, automation kỹ thuật.
 - **ChatGPT** — design, UI/UX, content, asset/image generation, reasoning và synthesis.
 - **Gemini** — visual QA, multimodal review, research, verification và testing.
+- **Grok** (thêm 2026-09-29, theo quy trình mục 9) — red team / phản biện kỹ thuật, chỉ đọc-phân tích (không sửa file,
+  `--permission-mode plan`). Đã vào worker pool của `hermes_router.py` và vai trò thứ 4 trong `council.py` (round 1 đề
+  xuất độc lập + round 2 phản biện chéo). Cũng là giám khảo thứ 4 trong hội đồng chấm `demo_kit/pipeline.py` (Xưởng
+  Website). Chưa cấp quyền thực thi/sửa file — nếu cần sau này thì làm lại quy trình mục 9 riêng cho việc đó, không tự
+  suy ra từ việc đã có quyền đọc.
 
-Hiện tại **không giả định có Codex hoặc Grok**. Khi hai worker này được thêm sau, chỉ cập nhật routing/worker pool; không cần thay đổi cấu trúc 6 phòng ban.
+Hiện tại **không giả định có Codex trong worker pool chung** (Codex vẫn là worker riêng trong `hermes_router.py`, dùng
+sandbox read-only, không đổi gì phiên này).
 
 ## 2. Nguyên tắc điều phối
 
