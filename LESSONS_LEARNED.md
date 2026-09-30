@@ -51,3 +51,4 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 35. **Người kiểm chỉ trả về khi sai thật**, không vì câu chữ — kiểm quá gắt làm mọi thẻ phải viết 2 lần (09-30).
 36. **Claude tốn tiền của chủ, các AI khác miễn phí.** Đã để Claude CLI làm người kiểm thẻ và một làn đi chợ (09-30). Luật: Claude không nằm trong vòng lặp tốn token nào (viết, kiểm, thu hoạch, sửa hàng loạt); chỉ làm lõi, phân xử hiếm, và dựng hệ thống để các AI miễn phí tự làm.
 37. **Máy kiểm lại đề xuất của AI.** Gemini đề xuất 19/126 font thay thế sai (không tồn tại hoặc thiếu tiếng Việt) — chỉ lọt được vì có bước đối chiếu metadata Google Fonts (09-30).
+38. **Câu trả lời rỗng/không đọc được không phải là một kết quả.** 12/21 thẻ bị lưu "chưa kiểm" vì Grok chạy 3 phiên song song trả rỗng — code coi như xong (09-30). Luật: rỗng → giao người khác làm lại; chỉ lưu kết quả thật. Và phải canh log lần chạy đầu cho tới khi thấy chạy đúng.
