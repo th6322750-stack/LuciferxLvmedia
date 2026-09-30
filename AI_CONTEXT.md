@@ -33,6 +33,13 @@ Entry point cho mọi AI làm việc với Lucifer.
 ## Central Brain
 Repo này là bộ não trung tâm: lưu context, dự án, skill, quyết định, bài học và câu hỏi mở. Sau mỗi job quan trọng cần đánh giá bài học nào nên cập nhật ngược về repo.
 
+## Social publishing training policy
+- Chế độ khởi đầu: `TRAINING`. Với mỗi nội dung đăng Facebook Page, Instagram hoặc Threads, Hermes phải tạo bản nháp gồm ý tưởng, ảnh/video, caption và kênh đích; sau đó chờ Sếp duyệt trước khi thực hiện bước đăng.
+- Mỗi lần chỉ được tính là đạt khi có bằng chứng file/URL/trạng thái đăng thật; câu trả lời tự nhận của worker không đủ. Ghi lại lỗi, chỉnh sửa và mẫu đã được Sếp duyệt vào Memory.
+- Chỉ chuyển một kênh sang `STABLE` sau tối thiểu 3 lần liên tiếp tạo đúng mẫu, QA đạt và đăng thành công trên chính kênh đó. Một lỗi đăng nhập, CAPTCHA/2FA, thay đổi giao diện, đăng nhầm hoặc QA không đạt phải đưa kênh về `TRAINING`.
+- `STABLE` chỉ bỏ qua vòng duyệt bản nháp nội dung; không được tự vượt CAPTCHA/2FA, đăng nhập, quyền tài khoản hoặc giới hạn nền tảng. Khi dùng trình duyệt để đăng công khai, vẫn phải dừng ngay trước thao tác gửi công khai để Sếp xác nhận tại thời điểm thao tác; chỉ scheduler/API được ủy quyền riêng mới có thể chạy không tương tác.
+- Không tự suy ra việc “đã ổn” từ một bản preview. Trạng thái và bộ đếm học phải đọc từ policy/state thật; nếu chưa có state thì coi là `TRAINING`.
+
 ## Agent Departments — routing hiện hành
 Từ 2026-08-23, kiến trúc đa-agent chính thức dùng 6 Agent Departments và được định nghĩa trong `AGENT_DEPARTMENTS.md`.
 

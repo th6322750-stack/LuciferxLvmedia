@@ -46,3 +46,6 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 30. **Settings của Claude Code nằm trên máy Ubuntu** (`/home/lucifer/.claude/settings.json`), không phải máy Windows.
 31. **Connector GitHub của ChatGPT cài theo tài khoản.** Repo dưới `agent-lacvietmedia` vô hình với connector cài trên `th6322750-stack` (09-30).
 32. **Kiểm sản phẩm trước khi tích hợp.** muse.ai là trợ lý cá nhân, không có API/CLI — không hợp dây chuyền (09-30).
+33. **Script chạy nền dài phải có khoá chỉ-1-bản** (flock). Khởi động lại mà bản cũ chưa tắt → 2 bản chạy trùng, ghi đè thẻ của nhau (09-30).
+34. **Song song theo khả năng thật của từng AI.** CLI (Grok, Antigravity, Claude CLI) chạy nhiều phiên cùng lúc được; ChatGPT/DeepSeek web chỉ 1 tab. Chạy 1 luồng/AI làm bếp học 400 thẻ mất cả ngày (09-30).
+35. **Người kiểm chỉ trả về khi sai thật**, không vì câu chữ — kiểm quá gắt làm mọi thẻ phải viết 2 lần (09-30).
