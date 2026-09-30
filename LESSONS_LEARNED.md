@@ -49,3 +49,5 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 33. **Script chạy nền dài phải có khoá chỉ-1-bản** (flock). Khởi động lại mà bản cũ chưa tắt → 2 bản chạy trùng, ghi đè thẻ của nhau (09-30).
 34. **Song song theo khả năng thật của từng AI.** CLI (Grok, Antigravity, Claude CLI) chạy nhiều phiên cùng lúc được; ChatGPT/DeepSeek web chỉ 1 tab. Chạy 1 luồng/AI làm bếp học 400 thẻ mất cả ngày (09-30).
 35. **Người kiểm chỉ trả về khi sai thật**, không vì câu chữ — kiểm quá gắt làm mọi thẻ phải viết 2 lần (09-30).
+36. **Claude tốn tiền của chủ, các AI khác miễn phí.** Đã để Claude CLI làm người kiểm thẻ và một làn đi chợ (09-30). Luật: Claude không nằm trong vòng lặp tốn token nào (viết, kiểm, thu hoạch, sửa hàng loạt); chỉ làm lõi, phân xử hiếm, và dựng hệ thống để các AI miễn phí tự làm.
+37. **Máy kiểm lại đề xuất của AI.** Gemini đề xuất 19/126 font thay thế sai (không tồn tại hoặc thiếu tiếng Việt) — chỉ lọt được vì có bước đối chiếu metadata Google Fonts (09-30).
