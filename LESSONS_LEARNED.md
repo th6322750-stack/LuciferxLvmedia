@@ -1,0 +1,48 @@
+# Bài học đã trả giá — đọc trước khi sửa demo_kit / đội AI / nghiên cứu
+
+Mỗi dòng là một lỗi THẬT đã xảy ra (2026-09-26 → 2026-09-30), kèm luật để không lặp lại. Lỗi mới: thêm 1 dòng vào đúng nhóm, ghi ngày.
+Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/incidents/*.json`.
+
+## A. Cách làm việc của đội AI
+
+1. **Không AI nào được là điểm chết của cả dây chuyền.** Claude vừa chấm vừa sửa → hết quota là cả 2 job đứng (09-30). Luật: mọi bước có ít nhất 1 AI dự phòng; hết quota thì tự chuyển AI khác hoặc tự chờ rồi chạy tiếp, không dừng hẳn.
+2. **Claude là phó giám đốc, không ôm việc tay chân.** Claude tự code từng hiệu ứng → cả đêm chỉ ra 7 món (09-30). Luật: việc nhiều, lặp lại → chia cho ChatGPT/Gemini/DeepSeek/Grok chạy song song như lúc đi chợ; Claude chỉ làm lõi, tổng hợp, phân xử.
+3. **Tranh chấp thiết kế/kỹ thuật không hỏi chủ.** Hội đồng AI tự bỏ phiếu, hoà thì Claude phân xử, rồi theo quyền sở hữu (09-30). Chỉ hỏi chủ những việc CLAUDE.md bắt buộc (tiền, xoá không khôi phục, đăng công khai).
+4. **Học phải ra đồ dùng được.** Ghi chép từ thumbnail (27–29/9) không bao giờ vào kit → web nhạt, lặp. Luật: học = xem web thật chuyển động (scout: video + 12 khung) → thẻ học đã được AI khác kiểm → khi làm web thì nấu đúng món cần.
+5. **Không nấu sẵn cả nghìn món.** Chuẩn bị nguyên liệu + gia vị, kiểm đúng chức năng; chỉ nấu (code) món mà web đang làm thật sự chọn (09-30).
+6. **Không canh từng bước — tốn token.** Việc dài thì cho chạy nền, tự ghi tiến độ vào file, chỉ báo tổng kết (09-30).
+7. **Báo cáo bằng số liệu mới đọc, không bằng trí nhớ.** Đã báo "vòng 3" là kết quả mới trong khi đó là số cũ bị in lại (09-30); đã khẳng định sai "kit chỉ có nav spotlight" (09-30). Luật: kiểm kê/đọc log rồi mới nói.
+8. **AI nào dùng được MCP trình duyệt thì bắt buộc dùng** (Claude CLI, Antigravity). Gemini chỉ dùng qua Antigravity, không dùng API trả tiền.
+
+## B. Cổng chất lượng và chấm điểm
+
+9. **Luật phải được chạy thử trên dữ liệu thật.** Luật chống trùng hiệu ứng giữa các web chưa từng chạy vì truyền `others={}` (phát hiện 09-30). Luật mới nào cũng phải chạy offline trên các web cũ và bắt đúng lỗi đã biết.
+10. **Sau mỗi lần sửa phải kiểm lại cổng.** Fix vòng sau làm DNA tụt dưới ngưỡng chống trùng (60% → 57%) mà không ai chặn (09-30).
+11. **Vắng giám khảo không phải là "đạt".** Vòng thiếu người soát chữ đã được tính ĐẠT (09-30).
+12. **Điểm giám khảo dao động giữa các vòng dù web không đổi** (8.97 → 7.8 → 7.7). Luật: không leo thang sửa mạnh vì dao động; job sửa nhỏ không được làm lại cả section của web đã đạt; dừng job khi thấy đi lạc.
+13. **Chấm chuyển động phải nhìn thấy chuyển động** (video / bảng 12 khung), không chỉ 8 ảnh tĩnh; phải có tiêu chí "chữ ký/wow", nếu không web đẹp-nhạt vẫn đạt.
+14. **Đếm số lần, không đếm tập hợp.** "moments" so như tập hợp → expand×3 vẫn qua; 5/5 web dùng expand+highlight (09-30).
+15. **Đo hộp thật trước khi đoán từ CSS.** Khoảng trắng mobile là 2 margin 48px cộng dồn trong grid, không phải "height desktop sót" như giám khảo đoán (09-30).
+
+## C. Kỹ thuật
+
+16. **Chạy thử CLI với đúng tham số trước khi nối vào hệ thống.** `grok --output-format text` sai (chỉ nhận plain/json…) (09-29).
+17. **Mọi trường từ AI trả về đều chưa có kiểu.** `button_styles` trả object thay vì chuỗi làm build crash (09-29).
+18. **Câu trả lời lưu sẵn chỉ dùng lại khi còn qua cổng.** DNA cũ đã trượt cổng bị dùng lại mãi → kẹt vòng lặp (09-29).
+19. **Resume từ trạng thái đã ghi, không từ hằng số.** Job luôn chạy lại từ vòng 1, ghi đè kết quả cũ (09-30).
+20. **Grok ở chế độ plan: hễ định chạy lệnh terminal là phiên bị huỷ** và chỉ còn câu mở đầu. Luật: prompt cho Grok luôn dặn "chỉ đọc file, KHÔNG chạy terminal". `grok -p` không nạp MCP.
+21. **Không tin cờ phân quyền của CLI để khoanh vùng ghi.** `grok --permission-mode auto` vẫn chạy shell và ghi ra ngoài `--cwd` dù có `--deny` (09-30). Luật: AI trả bản vá, Hermes áp vào file trong danh sách cho phép.
+22. **ChatGPT web hiển thị khối code → mất dấu ```** khi đọc chữ ra. Luật: dùng mốc chữ thường (`=====JS=====`).
+23. **Trang chặn bot / 404 không phải nguồn học.** 55 nguyên liệu rác từ trang Cloudflare "Just a moment" (09-30). Luật: kiểm tiêu đề trang chụp, loại trước khi đếm; làm sạch URL (bỏ `\` thừa, bỏ link trang chat).
+24. **Playwright: dùng xong trong khối `with`**, không trả page/browser ra ngoài (09-30).
+25. **Không `pkill -f`/`pgrep -f` bằng chuỗi có trong chính lệnh đang chạy** — đã tự giết shell 3 lần. Dùng PID, hoặc mẹo `pgrep -f "kitchen[.]py"`.
+26. **Server tạm dùng cổng 0 (cổng trống bất kỳ)**, không cố định cổng (09-30).
+27. **Gemini API hay 503/429** — thử lại có giãn cách; ưu tiên Antigravity CLI.
+
+## D. Máy, mạng, quyền
+
+28. **"Mạng yếu" có thể là máy hết RAM.** Chrome automation tích 74 renderer / 14 GB, swap 80% → mọi thứ khựng (09-30). Chạy nhiều job song song thì kiểm RAM trước; không tự restart Chrome (CLAUDE.md).
+29. **Bị hệ thống an toàn chặn thì không lách.** Báo chủ và nêu đúng rule cần thêm. Rule phải là từng dòng riêng (đã có lần 2 rule dán dính thành 1 dòng → vô hiệu).
+30. **Settings của Claude Code nằm trên máy Ubuntu** (`/home/lucifer/.claude/settings.json`), không phải máy Windows.
+31. **Connector GitHub của ChatGPT cài theo tài khoản.** Repo dưới `agent-lacvietmedia` vô hình với connector cài trên `th6322750-stack` (09-30).
+32. **Kiểm sản phẩm trước khi tích hợp.** muse.ai là trợ lý cá nhân, không có API/CLI — không hợp dây chuyền (09-30).
