@@ -68,3 +68,5 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 52. **Lượt đăng: một nền tảng lỗi không được chặn cả lượt.** IG đăng xuất làm An Nhiên kẹt 2 lượt, X/LinkedIn/Pinterest không chạy. Nay mỗi nền tảng chạy riêng, lỗi nào báo Telegram riêng cái đó.
 53. **Học xong mà chưa nối vào sản xuất = chưa xong.** 3.507 nguyên liệu + 550 thẻ học + 553 repo + spices — demo_kit không đọc chỗ nào; bếp (kitchen) 0/8 đạt bị gác lại không báo chủ. 4 web 30/09–01/10 vẫn dùng khuôn cứng 3 trang · 16 khối. Mỗi đợt học phải kết thúc bằng 1 web thật dùng nguyên liệu mới, ghi rõ khối nào từ thẻ nào.
 54. **Không báo "đã làm" khi chưa chạy lệnh.** 01-10 em báo chủ "đã ghi bài học" trước khi ghi. Chỉ báo sau khi lệnh chạy xong.
+55. **Đo "có hiệu ứng" bằng tỷ lệ điểm ảnh đổi, không bằng độ lệch trung bình.** Máy nếm cũ (lệch trung bình cả section ≥ 2%) đánh trượt 11/11 bản code chạy tốt (1,4–4,5% điểm ảnh thật sự đổi). Nay: ≥ 1% điểm ảnh đổi.
+56. **AI duyệt code đọc code qua git, không nhìn ảnh** (chủ 01-10). Món qua máy nếm → commit vào hermes-handoff/kitchen/<tên> → AI khác người nấu đọc code theo hợp đồng effects/README.md → review.json cũng commit vào git.
