@@ -70,3 +70,6 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 54. **Không báo "đã làm" khi chưa chạy lệnh.** 01-10 em báo chủ "đã ghi bài học" trước khi ghi. Chỉ báo sau khi lệnh chạy xong.
 55. **Đo "có hiệu ứng" bằng tỷ lệ điểm ảnh đổi, không bằng độ lệch trung bình.** Máy nếm cũ (lệch trung bình cả section ≥ 2%) đánh trượt 11/11 bản code chạy tốt (1,4–4,5% điểm ảnh thật sự đổi). Nay: ≥ 1% điểm ảnh đổi.
 56. **AI duyệt code đọc code qua git, không nhìn ảnh** (chủ 01-10). Món qua máy nếm → commit vào hermes-handoff/kitchen/<tên> → AI khác người nấu đọc code theo hợp đồng effects/README.md → review.json cũng commit vào git.
+57. **QA điện thoại phải bật chuyển động như người xem thật.** tech_qa đo mọi thứ với reduced_motion → MODU tràn ngang 23px và DERMALAB nút header đè logo vẫn PASS, rồi đã đăng link công khai. Nay có lượt cuộn mobile bật motion: tràn ngang = chặn; chữ bị đè = chụp ảnh cho AI xem ảnh + code.
+58. **Selector `[class*="x__row"]` cũng khớp `x__rows`.** Bản vá của Gemini biến khung chứa thành lưới 2 cột (cột đầu 0px) → các dòng tóm tắt đặt lịch chồng lên nhau. Vá CSS phải dùng class chính xác; đọc DOM thật (computed style) trước khi vá chồng thêm.
+59. **`openrouter/free` có thể rơi vào model kiểm duyệt nội dung** ("User Safety: safe"). Luôn chỉ định model cụ thể.
