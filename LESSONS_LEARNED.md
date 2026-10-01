@@ -73,3 +73,5 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 57. **QA điện thoại phải bật chuyển động như người xem thật.** tech_qa đo mọi thứ với reduced_motion → MODU tràn ngang 23px và DERMALAB nút header đè logo vẫn PASS, rồi đã đăng link công khai. Nay có lượt cuộn mobile bật motion: tràn ngang = chặn; chữ bị đè = chụp ảnh cho AI xem ảnh + code.
 58. **Selector `[class*="x__row"]` cũng khớp `x__rows`.** Bản vá của Gemini biến khung chứa thành lưới 2 cột (cột đầu 0px) → các dòng tóm tắt đặt lịch chồng lên nhau. Vá CSS phải dùng class chính xác; đọc DOM thật (computed style) trước khi vá chồng thêm.
 59. **`openrouter/free` có thể rơi vào model kiểm duyệt nội dung** ("User Safety: safe"). Luôn chỉ định model cụ thể.
+60. **ChatGPT vẽ ảnh: lệnh ngắn tiếng Anh.** Ở mức suy nghĩ "High", lệnh dài tiếng Việt đứng "Thinking" 10+ phút rồi hết lượt không ra ảnh; lệnh ngắn tiếng Anh ra ảnh trong ~60–100 s. Ảnh nối cảnh (cú máy) phải đính kèm khung hình trước làm tham chiếu.
+61. **TikTok: mở link rút gọn trước, rồi yt-dlp --impersonate chrome** (cần curl_cffi trong venv). yt-dlp thường bị tường bot chặn; link vt.tiktok.com treo kết nối.
