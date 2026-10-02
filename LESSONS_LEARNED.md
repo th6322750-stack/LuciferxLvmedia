@@ -75,3 +75,4 @@ Lỗi kỹ thuật chi tiết của bộ kit nằm ở `runtime/demo_kit/inciden
 59. **`openrouter/free` có thể rơi vào model kiểm duyệt nội dung** ("User Safety: safe"). Luôn chỉ định model cụ thể.
 60. **ChatGPT vẽ ảnh: lệnh ngắn tiếng Anh.** Ở mức suy nghĩ "High", lệnh dài tiếng Việt đứng "Thinking" 10+ phút rồi hết lượt không ra ảnh; lệnh ngắn tiếng Anh ra ảnh trong ~60–100 s. Ảnh nối cảnh (cú máy) phải đính kèm khung hình trước làm tham chiếu.
 61. **TikTok: mở link rút gọn trước, rồi yt-dlp --impersonate chrome** (cần curl_cffi trong venv). yt-dlp thường bị tường bot chặn; link vt.tiktok.com treo kết nối.
+62. **Họp nhanh 2 phút không thay được họp chuyên sâu.** Kế hoạch đồ án cần: khảo sát web có nguồn (DOI/link) → 1 người chấp bút theo chương → phản biện vai hội đồng → sửa → Claude soát & biên tập cuối. ChatGPT chấp bút dài (250 nghìn ký tự) dễ đứt chat khi sửa; bản gửi người thật phải được biên tập gọn (đề cương ~5 nghìn chữ).
